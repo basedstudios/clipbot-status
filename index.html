@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<title>Clip Bot</title>
+<style>
+  :root {
+    --bg:#0b0d12; --panel:#12151c; --panel2:#171b24; --line:#222735; --text:#e9ecf2; --dim:#8a93a6; --faint:#5b6377;
+    --green:#34d27b; --green-bg:rgba(52,210,123,.12); --red:#f06262; --red-bg:rgba(240,98,98,.12);
+    --amber:#f3b63f; --amber-bg:rgba(243,182,63,.12); --blue:#6aa6ff; --violet:#a78bfa;
+    --r:16px;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); }
+  body { font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased;
+         background:radial-gradient(1200px 500px at 10% -10%, rgba(106,166,255,.08), transparent 60%),
+                    radial-gradient(900px 400px at 100% 0%, rgba(167,139,250,.07), transparent 60%), var(--bg); min-height:100vh; }
+  main { max-width:1080px; margin:0 auto; padding:22px 16px 60px; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* header */
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+          background:linear-gradient(135deg,#ff4d6d,#ff8a3d); box-shadow:0 6px 20px rgba(255,77,109,.25); }
+  .logo svg { width:20px; height:20px; }
+  .brand h1 { font-size:19px; margin:0; letter-spacing:-.01em; }
+  .brand .sub { font-size:12.5px; color:var(--dim); }
+  .status { display:flex; align-items:center; gap:8px; padding:7px 13px 7px 11px; border-radius:999px; font-weight:600; font-size:13.5px; border:1px solid transparent; }
+  .status.ok { background:var(--green-bg); color:var(--green); border-color:rgba(52,210,123,.25); }
+  .status.bad { background:var(--red-bg); color:var(--red); border-color:rgba(240,98,98,.25); }
+  .status.wait { background:var(--panel2); color:var(--dim); }
+  .dot { width:9px; height:9px; border-radius:50%; background:currentColor; position:relative; }
+  .status.ok .dot::after { content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid currentColor; animation:ping 1.8s ease-out infinite; }
+  @keyframes ping { from { transform:scale(.5); opacity:.9 } to { transform:scale(1.6); opacity:0 } }
+
+  /* alerts */
+  .alert { display:flex; gap:10px; align-items:flex-start; background:var(--amber-bg); border:1px solid rgba(243,182,63,.28);
+           color:#f7cf7c; border-radius:12px; padding:11px 14px; margin-bottom:10px; font-size:14px; }
+  .alert.bad { background:var(--red-bg); border-color:rgba(240,98,98,.3); color:#f59a9a; }
+  .alert svg { flex:none; width:18px; height:18px; margin-top:1px; }
+
+  /* grid */
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(12,minmax(0,1fr)); }
+  @media (max-width:480px) { .grid { gap:10px; } .card { padding:15px; } .stat .v { font-size:25px; } .hero { gap:14px; } }
+  .card { background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:var(--r); padding:18px; min-width:0; }
+  .card h2 { margin:0 0 14px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--dim);
+             display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .span-12 { grid-column:span 12; } .span-8 { grid-column:span 8; } .span-7 { grid-column:span 7; }
+  .span-6 { grid-column:span 6; } .span-5 { grid-column:span 5; } .span-4 { grid-column:span 4; } .span-3 { grid-column:span 3; }
+  @media (max-width:860px) { .span-8,.span-7,.span-6,.span-5,.span-4 { grid-column:span 12; } .span-3 { grid-column:span 6; } }
+
+  /* hero */
+  .hero { display:flex; align-items:center; gap:24px; }
+  .hero-main { flex:1; min-width:0; }
+  .eyebrow { font-size:12.5px; color:var(--dim); margin-bottom:4px; }
+  .countdown { font-size:46px; font-weight:750; letter-spacing:-.03em; line-height:1.05; }
+  .countdown small { font-size:18px; color:var(--dim); font-weight:600; margin-left:2px; }
+  .hero-sub { margin-top:6px; color:var(--dim); font-size:14px; }
+  .ring { position:relative; width:118px; height:118px; flex:none; }
+  .ring svg { transform:rotate(-90deg); }
+  .ring .label { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+  .ring .label b { font-size:26px; display:block; line-height:1; }
+  .ring .label span { font-size:11.5px; color:var(--dim); }
+  @media (max-width:480px) { .countdown { font-size:36px; } .ring { width:96px; height:96px; } .ring svg { width:96px; height:96px; } }
+
+  /* timeline */
+  .timeline { margin-top:22px; }
+  .track { position:relative; height:34px; }
+  .bar { position:absolute; left:0; right:0; top:15px; height:4px; border-radius:4px; background:var(--line); }
+  .bar .fill { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:linear-gradient(90deg,#3b82f6,var(--violet)); }
+  .slot { position:absolute; top:9px; width:16px; height:16px; margin-left:-8px; border-radius:50%; border:2px solid var(--faint); background:var(--bg); }
+  .slot.done { background:var(--green); border-color:var(--green); box-shadow:0 0 0 4px rgba(52,210,123,.15); }
+  .slot.next { border-color:var(--blue); box-shadow:0 0 0 4px rgba(106,166,255,.18); }
+  .slot.booked { background:var(--blue); border-color:var(--blue); }
+  .legend { display:flex; gap:14px; font-size:11.5px; color:var(--dim); margin-top:10px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .post.sched { opacity:.72; }
+  .post.sched .thumb::before { content:"SCHEDULED"; position:absolute; top:8px; left:8px; z-index:1; font-size:10px; font-weight:700;
+    letter-spacing:.06em; padding:3px 7px; border-radius:6px; background:rgba(106,166,255,.9); color:#0b0d12; }
+  .now { position:absolute; top:2px; bottom:2px; width:2px; margin-left:-1px; background:var(--text); border-radius:2px; opacity:.8; }
+  .now::before { content:"now"; position:absolute; top:-15px; left:50%; transform:translateX(-50%); font-size:10px; color:var(--dim); }
+  .ticks { display:flex; justify-content:space-between; font-size:11.5px; color:var(--faint); margin-top:2px; }
+
+  /* stats */
+  .stat .v { font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+  .stat .l { color:var(--dim); font-size:13px; margin-top:2px; }
+  .stat .meter { height:5px; border-radius:5px; background:var(--line); margin-top:12px; overflow:hidden; }
+  .stat .meter i { display:block; height:100%; border-radius:5px; background:var(--green); }
+  .stat.warn .meter i { background:var(--amber); } .stat.bad .meter i { background:var(--red); }
+
+  /* activity */
+  .activity { display:flex; align-items:center; gap:14px; }
+  .act-icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--panel); border:1px solid var(--line); flex:none; }
+  .act-icon svg { width:22px; height:22px; color:var(--dim); }
+  .busy .act-icon svg { color:var(--blue); animation:spin 1.4s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg) } }
+  .act-text b { display:block; font-size:16px; overflow-wrap:anywhere; }
+  .act-text span { color:var(--dim); font-size:13px; }
+
+  /* lists */
+  ul.list { list-style:none; margin:0; padding:0; }
+  ul.list li { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); }
+  ul.list li:first-child { border-top:0; padding-top:2px; }
+  .idx { flex:none; width:24px; height:24px; border-radius:7px; background:var(--panel); border:1px solid var(--line);
+         display:grid; place-items:center; font-size:12px; color:var(--dim); }
+  .li-main { min-width:0; flex:1; }
+  .li-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+  .chip { font-size:11.5px; padding:2px 8px; border-radius:999px; background:rgba(106,166,255,.12); color:#9cc3ff; }
+  .chip.src { background:var(--panel); color:var(--dim); border:1px solid var(--line); }
+  .empty { color:var(--faint); font-size:14px; padding:6px 0; }
+
+  /* posts */
+  .posts { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .post { display:block; color:inherit; text-decoration:none; border-radius:12px; overflow:hidden; background:var(--panel);
+          border:1px solid var(--line); transition:transform .15s, border-color .15s; }
+  .post:hover { transform:translateY(-2px); border-color:#33405a; }
+  .thumb { aspect-ratio:9/16; background:#000 center/cover no-repeat; position:relative; }
+  .thumb::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75)); }
+  .thumb .when { position:absolute; left:8px; bottom:7px; z-index:1; font-size:11.5px; color:#fff; font-weight:600; }
+  .post .t { padding:8px 10px 10px; font-size:13px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  button.btn { font:inherit; font-size:12.5px; font-weight:600; color:var(--text); background:var(--panel); border:1px solid var(--line);
+               border-radius:9px; padding:6px 11px; cursor:pointer; text-transform:none; letter-spacing:0; }
+  button.btn:hover { border-color:#3a4560; }
+  button.btn.ok { color:var(--green); border-color:rgba(52,210,123,.4); }
+
+  /* log */
+  details summary { cursor:pointer; list-style:none; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary h2 { margin:0; }
+  details[open] summary h2 { margin-bottom:12px; }
+  .chev { transition:transform .2s; color:var(--faint); }
+  details[open] .chev { transform:rotate(180deg); }
+  pre { margin:0; font:12px/1.6 ui-monospace,"Cascadia Code",Consolas,monospace; color:#b9c0ce; white-space:pre-wrap;
+        word-break:break-word; max-height:340px; overflow:auto; background:#0a0c10; border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .err { color:var(--red); } .wrn { color:var(--amber); } .good { color:var(--green); }
+  footer { margin-top:22px; color:var(--faint); font-size:12.5px; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
+      <div><h1>Clip Bot</h1><div class="sub" id="seen">Loading…</div></div>
+    </div>
+    <div id="status" class="status wait"><span class="dot"></span><span id="status-text">Connecting</span></div>
+  </header>
+
+  <div id="alerts"></div>
+
+  <div class="grid">
+    <section class="card span-8">
+      <div class="hero">
+        <div class="hero-main">
+          <div class="eyebrow" id="next-label">Next post</div>
+          <div class="countdown num" id="countdown">–</div>
+          <div class="hero-sub" id="next-sub"></div>
+        </div>
+        <div class="ring">
+          <svg width="118" height="118" viewBox="0 0 118 118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="#222735" stroke-width="10"/>
+            <circle id="ring-fill" cx="59" cy="59" r="50" fill="none" stroke="url(#g)" stroke-width="10"
+                    stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .6s"/>
+            <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#34d27b"/><stop offset="1" stop-color="#6aa6ff"/></linearGradient></defs>
+          </svg>
+          <div class="label"><div><b class="num" id="ring-num">–</b><span>posted today</span></div></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="track" id="track"><div class="bar"><div class="fill" id="bar-fill"></div></div></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <section class="card span-4" id="activity-card">
+      <h2>Doing now</h2>
+      <div class="activity">
+        <div class="act-icon" id="act-icon"></div>
+        <div class="act-text"><b id="activity">–</b><span id="since"></span></div>
+      </div>
+      <div style="margin-top:18px">
+        <h2 style="margin-bottom:10px">Waiting to be clipped</h2>
+        <ul class="list" id="waiting"></ul>
+      </div>
+    </section>
+
+    <section class="card span-3 stat" id="st-ready"><div class="v num" id="ready">–</div><div class="l">clips ready</div><div class="meter"><i id="ready-m"></i></div></section>
+    <section class="card span-3 stat"><div class="v num" id="days">–</div><div class="l">days of posts left</div></section>
+    <section class="card span-3 stat"><div class="v num" id="total">–</div><div class="l">Shorts uploaded total</div></section>
+    <section class="card span-3 stat" id="st-disk"><div class="v num" id="disk">–</div><div class="l">GB free on disk</div></section>
+
+    <section class="card span-5">
+      <h2>Up next</h2>
+      <ul class="list" id="upnext"></ul>
+    </section>
+
+    <section class="card span-7">
+      <h2>Recent posts <button class="btn" id="copy">Copy links</button></h2>
+      <div class="posts" id="posts"></div>
+    </section>
+
+    <section class="card span-12">
+      <details id="logbox">
+        <summary><h2>Activity log <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></h2></summary>
+        <pre id="log"></pre>
+      </details>
+    </section>
+  </div>
+  <footer>Auto-refreshes every minute · GitHub can take a few minutes to show new updates</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON = {
+  spin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  idle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#34d27b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>'
+};
+let S = null;
+
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return "just now"; if (m < 60) return m + " min ago";
+  const h = Math.floor(m / 60); return h < 48 ? `${h}h ${m % 60}m ago` : Math.floor(h / 24) + " days ago";
+}
+function clock(d) { return d.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); }
+function dayLabel(d) {
+  const now = new Date(), tm = new Date(now); tm.setDate(now.getDate() + 1);
+  if (d.toDateString() === now.toDateString()) return "today";
+  if (d.toDateString() === tm.toDateString()) return "tomorrow";
+  return d.toLocaleDateString([], {weekday:"long"});
+}
+function hourLabel(h) { const a = h % 24; return (a % 12 || 12) + (a < 12 ? "a" : "p"); }
+
+function renderCountdown() {
+  if (!S) return;
+  if (!S.ready && !S.scheduled_ahead) { $("countdown").innerHTML = "No clips"; $("next-sub").textContent = "Drop videos in the inbox folder to keep posting."; return; }
+  if (!S.next_post) { $("countdown").textContent = "–"; $("next-sub").textContent = ""; return; }
+  const t = new Date(S.next_post), ms = t - Date.now();
+  if (ms <= 0) { $("countdown").innerHTML = "Any minute"; }
+  else {
+    const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+    $("countdown").innerHTML = h ? `${h}<small>h</small> ${String(m).padStart(2,"0")}<small>m</small>`
+                                 : `${m}<small>m</small> ${String(s).padStart(2,"0")}<small>s</small>`;
+  }
+  const extra = S.mode === "scheduled"
+    ? `${S.scheduled_ahead} scheduled on YouTube — posts even if the PC is off`
+    : (S.up_next[0] ? "“" + S.up_next[0].title + "”" : "");
+  $("next-sub").textContent = `${clock(t)} ${dayLabel(t)} · ${extra}`;
+}
+
+function renderTimeline() {
+  const [a, b] = S.window, now = new Date();
+  const start = new Date(now); start.setHours(a, 0, 0, 0);
+  const span = (b - a) * 3.6e6, pct = d => Math.max(0, Math.min(100, (d - start) / span * 100));
+  const sched = S.mode === "scheduled";
+  const booked = new Set((S.booked_today || []).map(x => new Date(x).getTime()));
+  const nextT = S.next_post ? new Date(S.next_post).getTime() : null;
+  let html = `<div class="bar"><div class="fill" style="width:${pct(now)}%"></div></div>`;
+  S.today_slots.forEach((iso, i) => {
+    const d = new Date(iso), t = d.getTime();
+    let cls;
+    if (sched) cls = booked.has(t) ? (t <= Date.now() ? "done" : "booked") : (t === nextT ? "next" : "");
+    else cls = i < S.posted_today ? "done" : (t === nextT || (i === S.posted_today && nextT && new Date(nextT).toDateString() === now.toDateString()) ? "next" : "");
+    const tip = cls === "done" ? "posted" : cls === "booked" ? "scheduled on YouTube" : "open";
+    html += `<div class="slot ${cls}" style="left:${pct(d)}%" title="${clock(d)} · ${tip}"></div>`;
+  });
+  $("legend").innerHTML = `<span><i style="background:var(--green)"></i>Posted</span>` +
+    (sched ? `<span><i style="background:var(--blue)"></i>Scheduled on YouTube</span>` : "") +
+    `<span><i style="border:2px solid var(--faint);width:7px;height:7px"></i>Open</span>`;
+  if (now >= start && pct(now) < 100) html += `<div class="now" style="left:${pct(now)}%"></div>`;
+  $("track").innerHTML = html;
+  const ticks = []; for (let h = a; h <= b; h += Math.max(1, Math.round((b - a) / 6))) ticks.push(`<span>${hourLabel(h)}</span>`);
+  $("ticks").innerHTML = ticks.join("");
+}
+
+async function load() {
+  try {
+    const r = await fetch("status.json?t=" + Date.now(), {cache:"no-store"});
+    S = await r.json();
+  } catch (e) {
+    $("status").className = "status bad"; $("status-text").textContent = "No data"; return;
+  }
+  const ageMin = (Date.now() - new Date(S.updated)) / 60000;
+  const online = ageMin < S.heartbeat_minutes * 2 + 12;
+  $("status").className = "status " + (online ? "ok" : "bad");
+  $("status-text").textContent = online ? "Running" : "Offline";
+  $("seen").textContent = "Updated " + ago(S.updated);
+
+  const alerts = [...S.alerts];
+  if (!online) alerts.unshift("No update for " + ago(S.updated).replace(" ago", "") + ". The PC may be off, asleep, offline, or the bot window was closed.");
+  $("alerts").innerHTML = alerts.map(a => `<div class="alert ${/Offline|No update|failing|Gave up/.test(a) ? "bad" : ""}">${ICON.warn}<div>${esc(a)}</div></div>`).join("");
+
+  // ring
+  const frac = Math.min(1, S.posted_today / S.posts_per_day);
+  $("ring-fill").style.strokeDashoffset = 314.16 * (1 - frac);
+  $("ring-num").textContent = `${S.posted_today}/${S.posts_per_day}`;
+  $("next-label").textContent = S.mode === "scheduled" ? "Next Short goes live in" : "Next post in";
+  renderCountdown(); renderTimeline();
+
+  // activity
+  const busy = /^(Clipping|Uploading)/.test(S.activity);
+  $("activity-card").classList.toggle("busy", busy);
+  $("act-icon").innerHTML = busy ? ICON.spin : /^Posted/.test(S.activity) ? ICON.ok : ICON.idle;
+  $("activity").textContent = S.activity;
+  $("since").textContent = "since " + ago(S.activity_since);
+  $("waiting").innerHTML = S.videos_waiting.length
+    ? S.videos_waiting.map(v => `<li><div class="li-main"><div class="li-title">${esc(v)}</div></div></li>`).join("")
+    : `<li class="empty">Inbox is empty</li>`;
+
+  // stats
+  $("ready").textContent = S.ready;
+  $("days").textContent = S.days_left;
+  $("total").textContent = S.total_posted;
+  $("disk").textContent = S.disk_free_gb;
+  const readyPct = Math.min(100, S.days_left / 7 * 100);
+  $("ready-m").style.width = readyPct + "%";
+  $("st-ready").className = "card span-3 stat " + (S.days_left < 1 ? "bad" : S.days_left < 2 ? "warn" : "");
+  $("st-disk").classList.toggle("bad", S.disk_free_gb < 10);
+
+  // up next
+  $("upnext").innerHTML = S.up_next.length ? S.up_next.map((c, i) => `
+    <li><div class="idx">${i + 1}</div><div class="li-main"><div class="li-title" title="${esc(c.title)}">${esc(c.title)}</div>
+      <div class="chips">${c.tags.filter(t => t !== "shorts").map(t => `<span class="chip">#${esc(t)}</span>`).join("")}
+      ${c.source ? `<span class="chip src">${esc(c.source)}</span>` : ""}</div></div></li>`).join("")
+    : `<li class="empty">Nothing queued</li>`;
+
+  // posts
+  $("posts").innerHTML = S.recent_posts.length ? S.recent_posts.map(p => {
+    const w = p.when ? new Date(p.when) : null;
+    const future = w && w > new Date();
+    const label = w ? (future ? "Live " : "") + (dayLabel(w) === "today" ? clock(w) : dayLabel(w) === "tomorrow" ? "tmrw " + clock(w)
+                      : w.toLocaleDateString([], {month:"short", day:"numeric"}) + " " + clock(w)) : "test";
+    return `<a class="post ${future ? "sched" : ""}" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="thumb" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(p.id)}/hqdefault.jpg')"><span class="when">${esc(label)}</span></div>
+      <div class="t">${esc(p.title)}</div></a>`;
+  }).join("") : `<div class="empty">Nothing posted yet</div>`;
+
+  // log
+  $("log").innerHTML = S.log.map(l => {
+    const c = /ERROR|failed|Could not|Gave up/i.test(l) ? "err" : /LOW ON|WARN|pausing|unavailable/i.test(l) ? "wrn" : /POSTED|made |Finished/.test(l) ? "good" : "";
+    return `<span class="${c}">${esc(l)}</span>`;
+  }).join("\n");
+  if ($("logbox").open) $("log").scrollTop = 1e9;
+}
+
+$("copy").addEventListener("click", async () => {
+  if (!S) return;
+  const today = new Date().toDateString();
+  const live = S.recent_posts.filter(p => !p.when || new Date(p.when) <= new Date());
+  const links = live.filter(p => p.when && new Date(p.when).toDateString() === today).map(p => p.url);
+  const text = (links.length ? links : live.map(p => p.url)).join("\n");
+  if (!text) { $("copy").textContent = "Nothing live yet"; setTimeout(() => $("copy").textContent = "Copy links", 2000); return; }
+  try { await navigator.clipboard.writeText(text); } catch (e) { prompt("Copy these links:", text); return; }
+  const b = $("copy"); b.textContent = links.length ? `Copied ${links.length} from today` : "Copied all"; b.classList.add("ok");
+  setTimeout(() => { b.textContent = "Copy links"; b.classList.remove("ok"); }, 2200);
+});
+$("logbox").addEventListener("toggle", () => { if ($("logbox").open) $("log").scrollTop = 1e9; });
+
+load(); setInterval(load, 60000); setInterval(renderCountdown, 1000);
+</script>
+</body>
+</html>

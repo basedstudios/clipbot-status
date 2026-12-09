@@ -1,0 +1,219 @@
+{
+ "mode": "scheduled",
+ "booked_today": [
+  "2026-12-09T10:00:00-05:00",
+  "2026-12-09T12:00:00-05:00",
+  "2026-12-09T14:00:00-05:00",
+  "2026-12-09T16:00:00-05:00",
+  "2026-12-09T18:00:00-05:00",
+  "2026-12-09T20:00:00-05:00"
+ ],
+ "scheduled_ahead": 2,
+ "uploads_today": 2,
+ "today_slots": [
+  "2026-12-09T10:00:00-05:00",
+  "2026-12-09T12:00:00-05:00",
+  "2026-12-09T14:00:00-05:00",
+  "2026-12-09T16:00:00-05:00",
+  "2026-12-09T18:00:00-05:00",
+  "2026-12-09T20:00:00-05:00"
+ ],
+ "window": [
+  10,
+  22
+ ],
+ "up_next": [
+  {
+   "title": "You guys know how difficult that shit is",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "Because right now asia the asian session traders, they're...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "Candle is open and then boom, immediately right when the new day...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "To get you guys like super confused or whatever, like cause you...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "Do not understand it how you guys still seem to mark out...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "These sessions are very important because we can see new money...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  }
+ ],
+ "total_posted": 10,
+ "disk_free_gb": 793.5,
+ "updated": "2026-12-09T21:33:07-05:00",
+ "heartbeat_minutes": 15,
+ "activity": "Idle - waiting for new videos / next post time",
+ "activity_since": "2026-12-09T03:01:27-05:00",
+ "ready": 15,
+ "days_left": 2.8,
+ "posted_today": 6,
+ "posts_per_day": 6,
+ "posting_hours": "10:00-22:00",
+ "next_post": "2026-12-10T10:00:00-05:00",
+ "videos_waiting": [],
+ "videos_done": 3,
+ "recent_posts": [
+  {
+   "when": "2026-12-10T12:00:00-05:00",
+   "url": "https://youtube.com/shorts/JqTZHincW4Y",
+   "id": "JqTZHincW4Y",
+   "title": "That was a good one",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-10T10:00:00-05:00",
+   "url": "https://youtube.com/shorts/YJVMqznWR00",
+   "id": "YJVMqznWR00",
+   "title": "Arbitrate? Who owes whom an apology?",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T20:00:00-05:00",
+   "url": "https://youtube.com/shorts/BqeF-da5auo",
+   "id": "BqeF-da5auo",
+   "title": "Are you really so desperate for her approval that you'd throw me...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T18:00:00-05:00",
+   "url": "https://youtube.com/shorts/MuQBEgCAYE8",
+   "id": "MuQBEgCAYE8",
+   "title": "You wanted to regale me with stories about your genocidal...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T16:00:00-05:00",
+   "url": "https://youtube.com/shorts/n0fps8WIMY4",
+   "id": "n0fps8WIMY4",
+   "title": "I've already watched all the TV I'm interested in and none of the...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T14:00:00-05:00",
+   "url": "https://youtube.com/shorts/qCbmmOOvO1Q",
+   "id": "qCbmmOOvO1Q",
+   "title": "Take her to the toilet",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T12:00:00-05:00",
+   "url": "https://youtube.com/shorts/HlBSgn6-96Q",
+   "id": "HlBSgn6-96Q",
+   "title": "What's up?",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T10:00:00-05:00",
+   "url": "https://youtube.com/shorts/E5qSrbd9sys",
+   "id": "E5qSrbd9sys",
+   "title": "Sorry to interrupt",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-08T22:11:00-05:00",
+   "url": "https://youtube.com/shorts/w-6fjZKWnNQ",
+   "id": "w-6fjZKWnNQ",
+   "title": "Every day?",
+   "tags": [
+    "shorts"
+   ]
+  },
+  {
+   "when": null,
+   "url": "https://youtube.com/shorts/ADgXjGzhHL8",
+   "id": "ADgXjGzhHL8",
+   "title": "I was supposed to link up two hours ago",
+   "tags": [
+    "shorts"
+   ]
+  }
+ ],
+ "alerts": [
+  "YouTube upload limit hit, posting paused until tomorrow."
+ ],
+ "log": [
+  "12-08 23:25    made tjr_85119c_03.mp4  (33s, \"Candle is open and then boom, immediately right when the new day...\")",
+  "12-08 23:26    made tjr_85119c_04.mp4  (26s, \"To get you guys like super confused or whatever, like cause you...\")",
+  "12-08 23:26    made tjr_85119c_05.mp4  (28s, \"Do not understand it how you guys still seem to mark out...\")",
+  "12-08 23:27    made tjr_85119c_06.mp4  (32s, \"These sessions are very important because we can see new money...\")",
+  "12-08 23:28    made tjr_85119c_07.mp4  (32s, \"Or else I lose the challenge and I end up failing. And if I fail,...\")",
+  "12-08 23:28    made tjr_85119c_08.mp4  (27s, \"If we don't know where the market wants to go? Right? So kind of...\")",
+  "12-08 23:29    made tjr_85119c_09.mp4  (32s, \"Psychology. Okay. Psychology literally just means sticking to both...\")",
+  "12-08 23:30    made tjr_85119c_10.mp4  (32s, \"It's just like, do you want to turn profitable or not? It's like,...\")",
+  "12-08 23:30    made tjr_85119c_11.mp4  (27s, \"Three years ago, like I was not trading with the size that I am...\")",
+  "12-08 23:31    made tjr_85119c_12.mp4  (31s, \"Sitting here and watching a YouTube video and then boom, we're all...\")",
+  "12-08 23:31    made tjr_85119c_13.mp4  (28s, \"I'm just going to give you the overall ideations of how I'm going...\")",
+  "12-08 23:32    made tjr_85119c_14.mp4  (26s, \"This is how I think about the markets and how the markets should...\")",
+  "12-08 23:33    made tjr_85119c_15.mp4  (29s, \"You have all the materials to be able to build what the blueprint...\")",
+  "12-08 23:33  Finished file:tjr.mp4: 15 new clips",
+  "12-08 23:39  Clipping bot started. Leave this window open. Ctrl+C to stop.",
+  "12-08 23:44  Clipping bot started. Leave this window open. Ctrl+C to stop.",
+  "12-08 23:45  SCHEDULED alls-fair_206_stm_1_7492da_03.mp4 for Wed 10:00 -> https://youtube.com/shorts/E5qSrbd9sys",
+  "12-08 23:45  SCHEDULED alls-fair_206_stm_1_7492da_04.mp4 for Wed 12:00 -> https://youtube.com/shorts/HlBSgn6-96Q",
+  "12-08 23:45  SCHEDULED alls-fair_206_stm_1_7492da_05.mp4 for Wed 14:00 -> https://youtube.com/shorts/qCbmmOOvO1Q",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_01.mp4 for Wed 16:00 -> https://youtube.com/shorts/n0fps8WIMY4",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_02.mp4 for Wed 18:00 -> https://youtube.com/shorts/MuQBEgCAYE8",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_03.mp4 for Wed 20:00 -> https://youtube.com/shorts/BqeF-da5auo",
+  "12-09 03:01  SCHEDULED alls-fair_207_stm_1_d41c69_04.mp4 for Thu 10:00 -> https://youtube.com/shorts/YJVMqznWR00",
+  "12-09 03:01  SCHEDULED alls-fair_207_stm_1_d41c69_05.mp4 for Thu 12:00 -> https://youtube.com/shorts/JqTZHincW4Y",
+  "12-09 03:01  YouTube upload limit reached; pausing uploads until tomorrow."
+ ]
+}
