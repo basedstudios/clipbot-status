@@ -1,0 +1,263 @@
+{
+ "mode": "scheduled",
+ "booked_today": [
+  "2026-12-14T10:00:00-05:00",
+  "2026-12-14T12:00:00-05:00",
+  "2026-12-14T14:00:00-05:00",
+  "2026-12-14T16:00:00-05:00",
+  "2026-12-14T18:00:00-05:00"
+ ],
+ "scheduled_ahead": 5,
+ "uploads_today": 4,
+ "today_slots": [
+  "2026-12-14T10:00:00-05:00",
+  "2026-12-14T12:00:00-05:00",
+  "2026-12-14T14:00:00-05:00",
+  "2026-12-14T16:00:00-05:00",
+  "2026-12-14T18:00:00-05:00",
+  "2026-12-14T20:00:00-05:00"
+ ],
+ "window": [
+  10,
+  22
+ ],
+ "up_next": [
+  {
+   "title": "Three years ago, like I was not trading with the size that I am...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "Sitting here and watching a YouTube video and then boom, we're all...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "I'm just going to give you the overall ideations of how I'm going...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "This is how I think about the markets and how the markets should...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  },
+  {
+   "title": "You have all the materials to be able to build what the blueprint...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ],
+   "source": "tjr.mp4"
+  }
+ ],
+ "total_posted": 20,
+ "disk_free_gb": 793.7,
+ "updated": "2026-12-14T05:53:31-05:00",
+ "heartbeat_minutes": 15,
+ "activity": "Idle - waiting for new videos / next post time",
+ "activity_since": "2026-12-14T03:04:38-05:00",
+ "ready": 5,
+ "days_left": 1.7,
+ "posted_today": 0,
+ "posts_per_day": 6,
+ "posting_hours": "10:00-22:00",
+ "next_post": "2026-12-14T10:00:00-05:00",
+ "videos_waiting": [],
+ "videos_done": 3,
+ "recent_posts": [
+  {
+   "when": "2026-12-14T18:00:00-05:00",
+   "url": "https://youtube.com/shorts/j-1okQppYMA",
+   "id": "j-1okQppYMA",
+   "title": "It's just like, do you want to turn profitable or not? It's like,...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-14T16:00:00-05:00",
+   "url": "https://youtube.com/shorts/CiOPLiJxdhQ",
+   "id": "CiOPLiJxdhQ",
+   "title": "Psychology. Okay. Psychology literally just means sticking to both...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-14T14:00:00-05:00",
+   "url": "https://youtube.com/shorts/JWppWnVaq3w",
+   "id": "JWppWnVaq3w",
+   "title": "If we don't know where the market wants to go? Right? So kind of...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-14T12:00:00-05:00",
+   "url": "https://youtube.com/shorts/aRq99uz8TiY",
+   "id": "aRq99uz8TiY",
+   "title": "Or else I lose the challenge and I end up failing. And if I fail,...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-14T10:00:00-05:00",
+   "url": "https://youtube.com/shorts/5NFMOmiJcDI",
+   "id": "5NFMOmiJcDI",
+   "title": "These sessions are very important because we can see new money...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-13T20:00:00-05:00",
+   "url": "https://youtube.com/shorts/We-VJc7VSR0",
+   "id": "We-VJc7VSR0",
+   "title": "Do not understand it how you guys still seem to mark out...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-13T18:00:00-05:00",
+   "url": "https://youtube.com/shorts/s5vjqLJMiyM",
+   "id": "s5vjqLJMiyM",
+   "title": "To get you guys like super confused or whatever, like cause you...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-13T16:00:00-05:00",
+   "url": "https://youtube.com/shorts/OgK9UpQFchs",
+   "id": "OgK9UpQFchs",
+   "title": "Candle is open and then boom, immediately right when the new day...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-13T14:00:00-05:00",
+   "url": "https://youtube.com/shorts/t1NlpXEmq4Y",
+   "id": "t1NlpXEmq4Y",
+   "title": "Because right now asia the asian session traders, they're...",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-13T12:00:00-05:00",
+   "url": "https://youtube.com/shorts/TN81xy-hEio",
+   "id": "TN81xy-hEio",
+   "title": "You guys know how difficult that shit is",
+   "tags": [
+    "shorts",
+    "tjr"
+   ]
+  },
+  {
+   "when": "2026-12-10T12:00:00-05:00",
+   "url": "https://youtube.com/shorts/JqTZHincW4Y",
+   "id": "JqTZHincW4Y",
+   "title": "That was a good one",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-10T10:00:00-05:00",
+   "url": "https://youtube.com/shorts/YJVMqznWR00",
+   "id": "YJVMqznWR00",
+   "title": "Arbitrate? Who owes whom an apology?",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T20:00:00-05:00",
+   "url": "https://youtube.com/shorts/BqeF-da5auo",
+   "id": "BqeF-da5auo",
+   "title": "Are you really so desperate for her approval that you'd throw me...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T18:00:00-05:00",
+   "url": "https://youtube.com/shorts/MuQBEgCAYE8",
+   "id": "MuQBEgCAYE8",
+   "title": "You wanted to regale me with stories about your genocidal...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  },
+  {
+   "when": "2026-12-09T16:00:00-05:00",
+   "url": "https://youtube.com/shorts/n0fps8WIMY4",
+   "id": "n0fps8WIMY4",
+   "title": "I've already watched all the TV I'm interested in and none of the...",
+   "tags": [
+    "shorts",
+    "allsfair"
+   ]
+  }
+ ],
+ "alerts": [
+  "Low on clips: about 1.7 days of posts left. Add videos.",
+  "YouTube upload limit hit, posting paused until tomorrow."
+ ],
+ "log": [
+  "12-08 23:45  SCHEDULED alls-fair_206_stm_1_7492da_05.mp4 for Wed 14:00 -> https://youtube.com/shorts/qCbmmOOvO1Q",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_01.mp4 for Wed 16:00 -> https://youtube.com/shorts/n0fps8WIMY4",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_02.mp4 for Wed 18:00 -> https://youtube.com/shorts/MuQBEgCAYE8",
+  "12-08 23:45  SCHEDULED alls-fair_207_stm_1_d41c69_03.mp4 for Wed 20:00 -> https://youtube.com/shorts/BqeF-da5auo",
+  "12-09 03:01  SCHEDULED alls-fair_207_stm_1_d41c69_04.mp4 for Thu 10:00 -> https://youtube.com/shorts/YJVMqznWR00",
+  "12-09 03:01  SCHEDULED alls-fair_207_stm_1_d41c69_05.mp4 for Thu 12:00 -> https://youtube.com/shorts/JqTZHincW4Y",
+  "12-09 03:01  YouTube upload limit reached; pausing uploads until tomorrow.",
+  "12-13 10:57  Clipping bot started. Leave this window open. Ctrl+C to stop.",
+  "12-13 10:58  SCHEDULED tjr_85119c_01.mp4 for Sun 12:00 -> https://youtube.com/shorts/TN81xy-hEio",
+  "12-13 10:58  SCHEDULED tjr_85119c_02.mp4 for Sun 14:00 -> https://youtube.com/shorts/t1NlpXEmq4Y",
+  "12-13 10:58  SCHEDULED tjr_85119c_03.mp4 for Sun 16:00 -> https://youtube.com/shorts/OgK9UpQFchs",
+  "12-13 10:58  SCHEDULED tjr_85119c_04.mp4 for Sun 18:00 -> https://youtube.com/shorts/s5vjqLJMiyM",
+  "12-13 10:58  SCHEDULED tjr_85119c_05.mp4 for Sun 20:00 -> https://youtube.com/shorts/We-VJc7VSR0",
+  "12-13 10:58  SCHEDULED tjr_85119c_06.mp4 for Mon 10:00 -> https://youtube.com/shorts/5NFMOmiJcDI",
+  "12-13 18:03  LOW ON CLIPS: 11 left (~1.8 days). Add videos to queue.txt or the inbox folder.",
+  "12-13 18:44  Could not update status page: fatal: unable to access 'https://github.com/basedstudios/clipbot-status.git/': Could not resolve host: github.com",
+  "12-13 21:52  Status page publishing again.",
+  "12-13 22:22  Could not update status page: fatal: unable to access 'https://github.com/basedstudios/clipbot-status.git/': Could not resolve host: github.com",
+  "12-13 22:37  Status page publishing again.",
+  "12-14 00:03  LOW ON CLIPS: 10 left (~1.7 days). Add videos to queue.txt or the inbox folder.",
+  "12-14 03:03  SCHEDULED tjr_85119c_07.mp4 for Mon 12:00 -> https://youtube.com/shorts/aRq99uz8TiY",
+  "12-14 03:04  SCHEDULED tjr_85119c_08.mp4 for Mon 14:00 -> https://youtube.com/shorts/JWppWnVaq3w",
+  "12-14 03:04  SCHEDULED tjr_85119c_09.mp4 for Mon 16:00 -> https://youtube.com/shorts/CiOPLiJxdhQ",
+  "12-14 03:04  SCHEDULED tjr_85119c_10.mp4 for Mon 18:00 -> https://youtube.com/shorts/j-1okQppYMA",
+  "12-14 03:04  YouTube upload limit reached; pausing uploads until tomorrow."
+ ]
+}
